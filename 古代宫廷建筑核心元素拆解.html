@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宫筑雅韵 - 古代宫廷建筑核心元素拆解</title>
+    <!-- 引入字体图标（免费，无需本地下载） -->
+    <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- 所有CSS样式内嵌在这里，无需单独建css文件 -->
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "思源宋体", "思源黑体", Microsoft YaHei, sans-serif;
+        }
+        body {
+            background-color: #F5F5DC; /* 浅米色背景 */
+            color: #000;
+            scroll-behavior: smooth; /* 平滑滚动 */
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        button {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .page-section {
+            width: 1200px;
+            margin: 0 auto 80px;
+            padding-top: 100px; /* 避开导航栏 */
+        }
+        .section-title {
+            font-size: 32px;
+            color: #C41E3A; /* 朱红主色 */
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: bold;
+            border-bottom: 2px solid #4A6FA5; /* 石青辅助色 */
+            padding-bottom: 10px;
+        }
+
+        /* 顶部导航栏 */
+        .nav-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: #C41E3A;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .nav-container {
+            width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            font-size: 28px;
+            color: #FFD700; /* 明黄辅助色 */
+            font-weight: bold;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+        }
+        .nav-link {
+            color: #fff;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: #FFD700;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 5px;
+        }
+
+        /* 1. 首页样式 */
+        .home-section {
+            width: 100%;
+            height: 800px;
+            margin: 0;
+            padding: 0;
+            position: relative;
+        }
+        .home-bg {
+            width: 100%;
+            height: 100%;
+            background: url("images/home-bg.png") no-repeat center; /* 【图片替换】改你的首页背景图路径 */
+            background-size: cover;
+            filter: brightness(0.8);
+        }
+        .home-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .home-content h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #FFD700;
+        }
+        .home-content p {
+            font-size: 20px;
+            margin-bottom: 60px;
+        }
+        .home-icon-group {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .icon-item {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: rgba(20,20,20,0.7);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #FFD700;
+            transition: all 0.3s;
+        }
+        .icon-item i {
+            font-size: 30px;
+            margin-bottom: 5px;
+        }
+        .icon-item span {
+            font-size: 14px;
+        }
+        .icon-item:hover {
+            background-color: #C41E3A;
+            transform: scale(1.1);
+        }
+
+        /* 2. 元素总览样式 */
+        .overview-section {
+            padding-top: 120px;
+        }
+        .card-group {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .element-card {
+            background-color: #fff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 1px solid #4A6FA5;
+        }
+        .element-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            background-color: #faf5e6;
+        }
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+        .element-card h3 {
+            color: #C41E3A;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        .element-card p {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* 3. 元素详情样式 */
+        .detail-section {
+            padding-top: 120px;
+        }
+        .detail-container {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        .img-box {
+            flex: 1;
+        }
+        .detail-img {
+            width: 100%;
+            border-radius: 10px;
+            border: 2px solid #4A6FA5;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .detail-img:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .text-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .base-info {
+            font-size: 18px;
+            font-weight: bold;
+            color: #4A6FA5;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        .fold-module {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .fold-btn {
+            width: 100%;
+            padding: 15px 20px;
+            background-color: #C41E3A;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .fold-content {
+            padding: 20px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            display: none; /* 默认折叠 */
+        }
+        .relate-build {
+            padding: 20px;
+            border: 1px solid #4A6FA5;
+            border-radius: 10px;
+        }
+        .relate-build h4 {
+            color: #C41E3A;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        .relate-build p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        /* 4. 元素对比样式 */
+        .compare-section {
+            padding-top: 120px;
+        }
+        .compare-table {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ccc;
+        }
+        th {
+            background-color: #C41E3A;
+            color: #fff;
+            font-size: 18px;
+        }
+        tr:nth-child(even) {
+            background-color: #faf5e6;
+        }
+        tr:hover {
+            background-color: #e8f4f8;
+        }
+        td {
+            font-size: 16px;
+        }
+
+        /* 5. 结语样式 */
+        .conclusion-section {
+            padding-top: 120px;
+        }
+        .conclusion-content {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #4A6FA5;
+            line-height: 2;
+            font-size: 18px;
+        }
+        .conclusion-content p {
+            margin-bottom: 20px;
+        }
+        .ai-explain {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #faf5e6;
+            border-radius: 10px;
+            border-left: 5px solid #C41E3A;
+        }
+        .ai-explain h4 {
+            color: #C41E3A;
+            margin-bottom: 10px;
+        }
+        .back-home-btn {
+            background-color: #C41E3A;
+            color: #fff;
+            padding: 15px 30px;
+            border-radius: 10px;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        .back-home-btn:hover {
+            background-color: #a0182e;
+            color: #FFD700;
+        }
+
+        /* 图片放大样式 */
+        .img-mask {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 9999;
+            display: none;
+        }
+        .big-img {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 90%;
+            max-height: 90%;
+            z-index: 99999;
+            display: none;
+            border: 3px solid #fff;
+            border-radius: 5px;
+        }
+
+        /* 底部样式 */
+        .page-footer {
+            background-color: #C41E3A;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+
+        /* 响应式适配（电脑端优先） */
+        @media (max-width: 1200px) {
+            .page-section, .nav-container {
+                width: 90%;
+            }
+            .detail-container {
+                flex-direction: column;
+            }
+            .card-group {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .card-group {
+                grid-template-columns: 1fr;
+            }
+            .home-content h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部固定导航栏 -->
+    <header class="nav-header">
+        <div class="nav-container">
+            <h1 class="logo">宫筑雅韵</h1>
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link active">首页</a>
+                <a href="#overview" class="nav-link">元素总览</a>
+                <a href="#compare" class="nav-link">元素对比</a>
+                <a href="#conclusion" class="nav-link">结语</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 页面主体 -->
+    <main class="main-container">
+        <!-- 1. 首页 -->
+        <section id="home" class="page-section home-section">
+            <div class="home-bg">
+                <div class="home-content">
+                    <h2>古代宫廷建筑核心元素拆解</h2>
+                    <p>解锁故宫7大经典建筑密码，感受中华古代建筑的匠心与智慧</p>
+                    <div class="home-icon-group">
+                        <a href="#dougong" class="icon-item" title="斗拱"><i class="fa-solid fa-bridge-water"></i><span>斗拱</span></a>
+                        <a href="#feiyan" class="icon-item" title="飞檐"><i class="fa-solid fa-caret-up"></i><span>飞檐</span></a>
+                        <a href="#chiwen" class="icon-item" title="鸱吻"><i class="fa-solid fa-dragon"></i><span>鸱吻</span></a>
+                        <a href="#liuliwa" class="icon-item" title="琉璃瓦"><i class="fa-solid fa-square"></i><span>琉璃瓦</span></a>
+                        <a href="#lizhu" class="icon-item" title="朱红立柱"><i class="fa-solid fa-column"></i><span>朱红立柱</span></a>
+                        <a href="#jinzhuan" class="icon-item" title="金砖"><i class="fa-solid fa-cube"></i><span>金砖</span></a>
+                        <a href="#zaojing" class="icon-item" title="藻井"><i class="fa-solid fa-circle-dot"></i><span>藻井</span></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 元素总览 -->
+        <section id="overview" class="page-section overview-section">
+            <h2 class="section-title">宫廷建筑核心元素总览</h2>
+            <div class="card-group">
+                <div class="element-card" onclick="location.href='#dougong'">
+                    <img src="images/dougong-icon.png" alt="斗拱图标" class="card-icon"> <!-- 【图片替换】改你的斗拱图标路径 -->
+                    <h3>斗拱</h3>
+                    <p>榫卯结构之精髓，承上启下传递荷载，彰显等级规制</p>
+                </div>
+                <div class="element-card" onclick="location.href='#feiyan'">
+                    <img src="images/feiyan-icon.png" alt="飞檐图标" class="card-icon"> <!-- 【图片替换】改你的飞檐图标路径 -->
+                    <h3>飞檐</h3>
+                    <p>曲线造型之精髓，排水遮阳兼具审美，勾勒建筑灵动轮廓</p>
+                </div>
+                <div class="element-card" onclick="location.href='#chiwen'">
+                    <img src="images/chiwen-icon.png" alt="鸱吻图标" class="card-icon"> <!-- 【图片替换】改你的鸱吻图标路径 -->
+                    <h3>鸱吻</h3>
+                    <p>镇宅祈福之精髓，龙形瑞兽造型，象征防火辟邪</p>
+                </div>
+                <div class="element-card" onclick="location.href='#liuliwa'">
+                    <img src="images/liuliwa-icon.png" alt="琉璃瓦图标" class="card-icon"> <!-- 【图片替换】改你的琉璃瓦图标路径 -->
+                    <h3>琉璃瓦</h3>
+                    <p>色彩工艺之精髓，防水耐用，明黄配色彰显皇家威严</p>
+                </div>
+                <div class="element-card" onclick="location.href='#lizhu'">
+                    <img src="images/lizhu-icon.png" alt="朱红立柱图标" class="card-icon"> <!-- 【图片替换】改你的朱红立柱图标路径 -->
+                    <h3>朱红立柱</h3>
+                    <p>稳固支撑之精髓，楠木为材朱红髹漆，寓意吉祥庄重</p>
+                </div>
+                <div class="element-card" onclick="location.href='#jinzhuan'">
+                    <img src="images/jinzhuan-icon.png" alt="金砖图标" class="card-icon"> <!-- 【图片替换】改你的金砖图标路径 -->
+                    <h3>金砖</h3>
+                    <p>精工细作之精髓，敲之有声坚如金石，彰显皇家气派</p>
+                </div>
+                <div class="element-card" onclick="location.href='#zaojing'">
+                    <img src="images/zaojing-icon.png" alt="藻井图标" class="card-icon"> <!-- 【图片替换】改你的藻井图标路径 -->
+                    <h3>藻井</h3>
+                    <p>层叠造型之精髓，蟠龙环绕，象征天圆地方皇权至上</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 元素详情（7个元素，已完整写好，仅替换图片路径即可） -->
+        <!-- 3.1 斗拱 -->
+        <section id="dougong" class="page-section detail-section">
+            <h2 class="section-title">斗拱</h2>
+            <div class="detail-container">
+                <div class="img-box">
+                    <img src="images/dougong-detail.png" alt="斗拱详情图" class="detail-img" onclick="imgZoom(this)"> <!-- 【图片替换】改你的斗拱详情图路径 -->
+                </div>
+                <div class="text-box">
+                    <div class="base-info">故宫宫廷建筑核心承重构件，清式太和殿经典榫卯结构</div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">结构与实用功能 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            斗拱由斗、拱、翘三部分组成，多层榫卯拼接，呈十字形向外伸展，一端连接建筑立柱，一端承接屋顶梁架，核心作用是传递屋顶的荷载至立柱，分散压力防止建筑坍塌。同时可增加屋檐出挑长度，起到排水、遮阳的作用，还能缓冲地震冲击力，提升建筑稳定性。
+                        </div>
+                    </div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">文化寓意与皇家规制 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            斗拱是古代宫廷建筑等级的重要标志，仅皇家宫殿、坛庙等高级建筑可使用，太和殿的斗拱为最高规格的重昂七踩斗拱，彰显皇权至高无上。其榫卯结构无需钉子，体现了中国古代“天人合一”的建筑理念，是中华传统工艺的瑰宝。
+                        </div>
+                    </div>
+                    <div class="relate-build">
+                        <h4>代表建筑：故宫太和殿</h4>
+                        <p>太和殿的斗拱分布在屋檐下，共972攒，是故宫斗拱数量最多、规格最高的建筑，其斗拱不仅承担承重功能，更成为殿宇装饰的重要组成部分，与琉璃瓦、鸱吻相得益彰。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.2 飞檐 -->
+        <section id="feiyan" class="page-section detail-section">
+            <h2 class="section-title">飞檐</h2>
+            <div class="detail-container">
+                <div class="img-box">
+                    <img src="images/feiyan-detail.png" alt="飞檐详情图" class="detail-img" onclick="imgZoom(this)"> <!-- 【图片替换】改你的飞檐详情图路径 -->
+                </div>
+                <div class="text-box">
+                    <div class="base-info">故宫宫廷建筑经典形制，歇山顶核心造型元素</div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">结构与实用功能 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            飞檐是屋檐檐角向上翘起的造型，多应用于歇山顶、庑殿顶，核心功能是延长屋檐排水距离，避免雨水冲刷建筑墙体和台基；同时增大建筑采光面积，让殿内更明亮，檐角的曲线造型还能减少风力对建筑的冲击。
+                        </div>
+                    </div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">文化寓意与皇家规制 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            飞檐的曲线造型打破了建筑直线的单调，体现了中国古代“曲则有情”的审美理念，翘角越高，代表建筑等级越高。故宫太和殿的飞檐翘角搭配吻兽，既彰显皇家气派，又融入了传统祥瑞文化，成为宫廷建筑的标志性特征。
+                        </div>
+                    </div>
+                    <div class="relate-build">
+                        <h4>代表建筑：故宫角楼</h4>
+                        <p>故宫角楼融合了歇山顶、攒尖顶等多种屋顶形式，飞檐翘角层层叠叠，共28个檐角，是飞檐造型的经典之作，其飞檐不仅造型优美，更兼顾了防御和观景的实用功能。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.3 鸱吻 -->
+        <section id="chiwen" class="page-section detail-section">
+            <h2 class="section-title">鸱吻</h2>
+            <div class="detail-container">
+                <div class="img-box">
+                    <img src="images/chiwen-detail.png" alt="鸱吻详情图" class="detail-img" onclick="imgZoom(this)"> <!-- 【图片替换】改你的鸱吻详情图路径 -->
+                </div>
+                <div class="text-box">
+                    <div class="base-info">故宫宫廷建筑屋脊核心装饰，龙形瑞兽经典形制</div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">结构与实用功能 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            鸱吻为琉璃陶瓷材质，安装于屋顶正脊两端，可封堵脊缝防止雨水渗漏，保护屋顶木构件不受潮腐朽。其厚重的造型能增加屋脊两端重量，防止屋顶因风力或地震发生翘曲，兼具装饰性和结构稳定性。
+                        </div>
+                    </div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">文化寓意与皇家规制 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            鸱吻源于古代水神崇拜，龙形造型象征防火辟邪，是皇家宫殿的专属装饰，普通建筑不得使用。故宫太和殿的鸱吻高3.4米，重约4.3吨，为故宫最大的鸱吻，彰显皇家至高无上的地位。
+                        </div>
+                    </div>
+                    <div class="relate-build">
+                        <h4>代表建筑：故宫太和殿</h4>
+                        <p>太和殿正脊两端的鸱吻，造型威严，细节精美，与殿宇的恢弘气势相得益彰，其制作工艺代表了清代琉璃烧制的最高水平，是宫廷建筑装饰艺术的典范。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.4 琉璃瓦 -->
+        <section id="liuliwa" class="page-section detail-section">
+            <h2 class="section-title">琉璃瓦</h2>
+            <div class="detail-container">
+                <div class="img-box">
+                    <img src="images/liuliwa-detail.png" alt="琉璃瓦详情图" class="detail-img" onclick="imgZoom(this)"> <!-- 【图片替换】改你的琉璃瓦详情图路径 -->
+                </div>
+                <div class="text-box">
+                    <div class="base-info">故宫宫廷建筑屋面核心用材，黄釉琉璃专属皇家形制</div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">结构与实用功能 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            琉璃瓦以陶土为胎，表面施琉璃釉料，经高温烧制而成，釉面光滑不吸水，防水、防腐、抗老化能力极强，能有效保护屋顶木构件。成排铺设的琉璃瓦形成排水坡度，配合瓦当、滴水，实现高效排水，延长建筑使用寿命。
+                        </div>
+                    </div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">文化寓意与皇家规制 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            琉璃瓦的颜色代表严格的等级规制，明黄色琉璃瓦为皇家宫殿专属，象征皇权至上；绿色琉璃瓦用于皇子府邸，蓝色用于天坛等祭祀建筑。故宫太和殿的黄色琉璃瓦，在阳光下金碧辉煌，彰显皇家的尊贵与威严。
+                        </div>
+                    </div>
+                    <div class="relate-build">
+                        <h4>代表建筑：故宫太和殿</h4>
+                        <p>太和殿的屋面铺满明黄色琉璃瓦，搭配蓝色琉璃瓦镶边，瓦当、滴水均为龙纹造型，工艺精湛，色彩艳丽，历经数百年仍完好无损，是清代琉璃瓦制作与应用的经典代表。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.5 朱红立柱 -->
+        <section id="lizhu" class="page-section detail-section">
+            <h2 class="section-title">朱红立柱</h2>
+            <div class="detail-container">
+                <div class="img-box">
+                    <img src="images/lizhu-detail.png" alt="朱红立柱详情图" class="detail-img" onclick="imgZoom(this)"> <!-- 【图片替换】改你的朱红立柱详情图路径 -->
+                </div>
+                <div class="text-box">
+                    <div class="base-info">故宫宫廷建筑核心承重构件，楠木朱红髹漆经典形制</div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">结构与实用功能 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            朱红立柱以珍贵楠木为原料，质地坚硬，不易变形，能承受屋顶和梁架的巨大荷载，是宫殿的“骨架”。柱身髹以朱红大漆，内掺朱砂，不仅色彩艳丽，更能有效防止木材受潮、虫蛀，起到防腐保护作用，柱础为汉白玉材质，可隔绝地面湿气。
+                        </div>
+                    </div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">文化寓意与皇家规制 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            朱红色为中国古代皇家专属色彩，象征吉祥、庄重、权威，楠木为珍稀木材，非皇家不可用。故宫太和殿的朱红立柱，高12米，直径1米，柱身雕有缠枝莲纹，彰显皇家的尊贵与气派，体现了“材美工巧”的建筑理念。
+                        </div>
+                    </div>
+                    <div class="relate-build">
+                        <h4>代表建筑：故宫太和殿</h4>
+                        <p>太和殿内有6根蟠龙金柱，柱身缠绕金龙，其余立柱均为朱红髹漆，与黄色琉璃瓦、白色汉白玉台基形成鲜明的色彩对比，营造出恢弘、庄重的宫廷氛围，是中国古代建筑色彩搭配的典范。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.6 金砖 -->
+        <section id="jinzhuan" class="page-section detail-section">
+            <h2 class="section-title">金砖</h2>
+            <div class="detail-container">
+                <div class="img-box">
+                    <img src="images/jinzhuan-detail.png" alt="金砖详情图" class="detail-img" onclick="imgZoom(this)"> <!-- 【图片替换】改你的金砖详情图路径 -->
+                </div>
+                <div class="text-box">
+                    <div class="base-info">故宫宫廷建筑地面核心用材，苏州澄泥精工烧制形制</div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">结构与实用功能 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            金砖以苏州阳澄湖澄泥为原料，经选料、制坯、烧制、打磨、浸泡等二十余道工序，历时两年制成，质地坚硬如金，敲之有声，滑而不腻。铺设于宫殿地面，平整耐磨，防滑防潮，能承受大量人员踩踏而不易损坏，且易于清洁。
+                        </div>
+                    </div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">文化寓意与皇家规制 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            金砖因“敲之有声，坚如金石”而得名，仅用于皇家宫殿、坛庙等高级建筑，是皇家气派的重要体现。金砖的烧制工艺极为复杂，成本高昂，普通百姓根本无法使用，其背后体现了古代严格的等级制度和精湛的手工业水平。
+                        </div>
+                    </div>
+                    <div class="relate-build">
+                        <h4>代表建筑：故宫太和殿</h4>
+                        <p>太和殿内的金砖地面，历经数百年踩踏仍平整如新，光亮如镜，金砖之间缝隙紧密，连刀片都难以插入，其制作与铺设工艺代表了中国古代砖瓦烧制的最高水平，是宫廷建筑工艺的瑰宝。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.7 藻井 -->
+        <section id="zaojing" class="page-section detail-section">
+            <h2 class="section-title">藻井</h2>
+            <div class="detail-container">
+                <div class="img-box">
+                    <img src="images/zaojing-detail.png" alt="藻井详情图" class="detail-img" onclick="imgZoom(this)"> <!-- 【图片替换】改你的藻井详情图路径 -->
+                </div>
+                <div class="text-box">
+                    <div class="base-info">故宫宫廷建筑顶部核心装饰，蟠龙圆形层级经典形制</div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">结构与实用功能 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            藻井为木质结构，呈圆形层级状，从屋顶向室内凹陷，核心为蟠龙造型，周围饰以祥云、莲花等纹样。其结构可分散屋顶顶部的荷载，保护室内梁架，同时能起到声学反射作用，让殿内声音洪亮清晰，兼具装饰性和实用性。
+                        </div>
+                    </div>
+                    <div class="fold-module">
+                        <button class="fold-btn" onclick="foldToggle(this)">文化寓意与皇家规制 <i class="fa-solid fa-chevron-down"></i></button>
+                        <div class="fold-content">
+                            藻井象征“天圆地方”，核心的蟠龙造型代表皇权至上，仅皇家宫殿和重要祭祀建筑可使用，是古代建筑等级的重要标志。藻井的“藻”为水草之意，象征防火，体现了中国古代“天人合一”的建筑理念和对自然的敬畏。
+                        </div>
+                    </div>
+                    <div class="relate-build">
+                        <h4>代表建筑：故宫太和殿</h4>
+                        <p>太和殿顶部的蟠龙藻井，高1.8米，直径3.5米，核心为鎏金蟠龙，口衔宝珠，周围饰以祥云纹，工艺精湛，造型威严，是故宫最大、最精美的藻井，与殿内的蟠龙金柱、金砖地面相得益彰，营造出恢弘的皇家氛围。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 元素对比页 -->
+        <section id="compare" class="page-section compare-section">
+            <h2 class="section-title">宫廷建筑核心元素对比</h2>
+            <div class="compare-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>元素名称</th>
+                            <th>应用位置</th>
+                            <th>核心材质</th>
+                            <th>核心作用</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>斗拱</td>
+                            <td>屋檐下、立柱与梁架之间</td>
+                            <td>楠木、樟木等硬木</td>
+                            <td>承重、传力、抗震、装饰</td>
+                        </tr>
+                        <tr>
+                            <td>飞檐</td>
+                            <td>建筑屋顶檐角</td>
+                            <td>木材、砖瓦</td>
+                            <td>排水、采光、防风、审美</td>
+                        </tr>
+                        <tr>
+                            <td>鸱吻</td>
+                            <td>屋顶正脊两端</td>
+                            <td>琉璃陶瓷</td>
+                            <td>防火辟邪、等级象征、装饰</td>
+                        </tr>
+                        <tr>
+                            <td>琉璃瓦</td>
+                            <td>建筑整个屋顶</td>
+                            <td>陶土、琉璃釉料</td>
+                            <td>防水、防腐、等级象征、装饰</td>
+                        </tr>
+                        <tr>
+                            <td>朱红立柱</td>
+                            <td>殿内地面至梁架</td>
+                            <td>楠木、柏木，朱红漆</td>
+                            <td>承重、支撑，吉祥庄重</td>
+                        </tr>
+                        <tr>
+                            <td>金砖</td>
+                            <td>宫殿室内地面</td>
+                            <td>苏州澄泥、糯米浆</td>
+                            <td>承重、防滑，彰显皇家气派</td>
+                        </tr>
+                        <tr>
+                            <td>藻井</td>
+                            <td>宫殿室内顶部中央</td>
+                            <td>木材、彩绘、琉璃</td>
+                            <td>装饰、等级象征，寓意天圆地方</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 5. 结语页 -->
+        <section id="conclusion" class="page-section conclusion-section">
+            <h2 class="section-title">结语</h2>
+            <div class="conclusion-content">
+                <p>故宫7大宫廷建筑元素，是中华古代建筑技艺的集大成者，从承重的斗拱、朱红立柱，到装饰的鸱吻、藻井，再到兼顾实用与审美的飞檐、琉璃瓦，每一个构件都凝结着古人的匠心与智慧。</p>
+                <p>这些元素不仅是建筑的组成部分，更承载着中国古代的等级规制、祥瑞文化和审美理念，是中华优秀传统文化的重要载体。本次拆解旨在挖掘古代宫廷建筑的文化价值，让更多人感受中华传统建筑的魅力。</p>
+                <div class="ai-explain">
+                    <h4>AI工具使用说明（大赛溯源）</h4>
+                    <p>1. 插画/图标素材：由豆包AI/即梦AI生成，稿定设计优化；<br>
+                       2. 文案内容：由豆包AI生成，人工微调核对；<br>
+                       3. 代码框架：由阿里通义系列生成，人工修改适配；<br>
+                       4. 视觉设计：稿定设计完成配色/排版优化。</p>
+                </div>
+                <button class="back-home-btn" onclick="location.href='#home'">返回首页</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- 图片放大遮罩层 -->
+    <div class="img-mask" id="imgMask" onclick="imgClose()"></div>
+    <img src="" alt="放大图" class="big-img" id="bigImg">
+
+    <!-- 底部版权 -->
+    <footer class="page-footer">
+        <p>©2026 宫筑雅韵小组 | 中国大学生计算机设计大赛参赛作品</p>
+    </footer>
+
+    <!-- 所有JS脚本内嵌在这里，无需单独建js文件 -->
+    <script>
+        // 1. 导航栏链接激活状态自动切换
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.page-section');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // 2. 文字折叠/展开切换功能
+        function foldToggle(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            if (content.style.display === 'block') {
+                content.style.display = 'none';
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            } else {
+                content.style.display = 'block';
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            }
+        }
+
+        // 3. 图片点击放大功能
+        function imgZoom(img) {
+            const mask = document.getElementById('imgMask');
+            const bigImg = document.getElementById('bigImg');
+            mask.style.display = 'block';
+            bigImg.style.display = 'block';
+            bigImg.src = img.src;
+        }
+
+        // 4. 关闭放大图片功能
+        function imgClose() {
+            const mask = document.getElementById('imgMask');
+            const bigImg = document.getElementById('bigImg');
+            mask.style.display = 'none';
+            bigImg.style.display = 'none';
+            bigImg.src = '';
+        }
+
+        // 5. 导航栏点击平滑滚动
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
